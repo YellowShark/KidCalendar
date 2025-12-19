@@ -1,0 +1,116 @@
+[
+  {
+    "id": "smile_social",
+    "periodId": "period_0_3",
+    "title": "Социальная улыбка",
+    "subtitle": "Ребёнок улыбается в ответ на лицо или голос близкого",
+    "order": 1
+  },
+  {
+    "id": "lift_head",
+    "periodId": "period_0_3",
+    "title": "Поднимает голову",
+    "subtitle": "Ненадолго приподнимает и удерживает голову лёжа на животе",
+    "order": 2
+  },
+  {
+    "id": "track_objects",
+    "periodId": "period_0_3",
+    "title": "Следит взглядом",
+    "subtitle": "Следит глазами за движущимися предметами",
+    "order": 3
+  },
+  {
+    "id": "roll_over",
+    "periodId": "period_0_3",
+    "title": "Пробует переворачиваться",
+    "subtitle": "Делает попытки переворота со спины на живот или обратно",
+    "order": 4
+  },
+
+  {
+    "id": "sit_with_support",
+    "periodId": "period_3_6",
+    "title": "Сидит с поддержкой",
+    "subtitle": "Может сидеть, если его поддерживают",
+    "order": 1
+  },
+  {
+    "id": "reach_objects",
+    "periodId": "period_3_6",
+    "title": "Тянется к предметам",
+    "subtitle": "Осознанно тянется к игрушкам и удерживает их",
+    "order": 2
+  },
+  {
+    "id": "respond_name",
+    "periodId": "period_3_6",
+    "title": "Реагирует на имя",
+    "subtitle": "Поворачивает голову или реагирует, когда его зовут",
+    "order": 3
+  },
+  {
+    "id": "babbling",
+    "periodId": "period_3_6",
+    "title": "Гулит и лепечет",
+    "subtitle": "Произносит повторяющиеся звуки, экспериментирует с голосом",
+    "order": 4
+  },
+
+  {
+    "id": "crawl",
+    "periodId": "period_6_12",
+    "title": "Ползает",
+    "subtitle": "Передвигается по полу, опираясь на руки и колени",
+    "order": 1
+  },
+  {
+    "id": "pull_to_stand",
+    "periodId": "period_6_12",
+    "title": "Встаёт у опоры",
+    "subtitle": "Подтягивается и встаёт, держась за мебель",
+    "order": 2
+  },
+  {
+    "id": "first_words",
+    "periodId": "period_6_12",
+    "title": "Первые слова",
+    "subtitle": "Произносит простые осмысленные слова",
+    "order": 3
+  },
+  {
+    "id": "point_objects",
+    "periodId": "period_6_12",
+    "title": "Показывает пальцем",
+    "subtitle": "Указывает на предметы, выражая интерес или просьбу",
+    "order": 4
+  },
+  {
+    "id": "cruising",
+    "periodId": "period_6_12",
+    "title": "Ходит вдоль опоры",
+    "subtitle": "Передвигается, держась за мебель",
+    "order": 5
+  },
+  {
+    "id": "stand_alone",
+    "periodId": "period_6_12",
+    "title": "Стоит без поддержки",
+    "subtitle": "Может постоять самостоятельно несколько секунд",
+    "order": 6
+  },
+  {
+    "id": "first_steps",
+    "periodId": "period_6_12",
+    "title": "Первые шаги",
+    "subtitle": "Делает первые самостоятельные шаги",
+    "order": 7
+  },
+  {
+    "id": "wave_bye",
+    "periodId": "period_6_12",
+    "title": "Машет рукой «пока»",
+    "subtitle": "Повторяет жесты взрослых, прощаясь",
+    "order": 8
+  }
+]
