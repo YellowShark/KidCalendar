@@ -14,7 +14,6 @@ struct KidCalendarApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .environmentObject(container.appState)
                 .environmentObject(container)
         }
     }

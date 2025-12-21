@@ -8,21 +8,18 @@ import SwiftUI
 
 struct DevelopmentView: View {
     @EnvironmentObject var container: AppContainer
-    @EnvironmentObject var appState: AppState
     
     var body: some View {
-        DevelopmentViewContent(container: container, appState: appState)
+        DevelopmentViewContent(container: container)
     }
 }
 
 private struct DevelopmentViewContent: View {
     let container: AppContainer
-    let appState: AppState
     @StateObject private var viewModel: DevelopmentViewModel
     
-    init(container: AppContainer, appState: AppState) {
+    init(container: AppContainer) {
         self.container = container
-        self.appState = appState
         _viewModel = StateObject(wrappedValue: container.makeDevelopmentViewModel())
     }
     

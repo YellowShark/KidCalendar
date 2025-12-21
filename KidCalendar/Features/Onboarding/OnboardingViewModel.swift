@@ -12,10 +12,10 @@ class OnboardingViewModel: ObservableObject {
     @Published var birthDate: Date = Date()
     @Published var showDatePicker: Bool = false
     
-    private let appState: AppState
+    private let childProfileService: ChildProfileService
     
-    init(appState: AppState) {
-        self.appState = appState
+    init(childProfileService: ChildProfileService) {
+        self.childProfileService = childProfileService
     }
     
     func saveProfile() {
@@ -24,6 +24,6 @@ class OnboardingViewModel: ObservableObject {
             name: trimmedName.isEmpty ? nil : trimmedName,
             birthDate: birthDate
         )
-        appState.saveChildProfile(profile)
+        childProfileService.saveChildProfile(profile)
     }
 }

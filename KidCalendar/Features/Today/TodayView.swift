@@ -8,28 +8,25 @@ import SwiftUI
 
 struct TodayView: View {
     @EnvironmentObject var container: AppContainer
-    @EnvironmentObject var appState: AppState
     
     var body: some View {
-        TodayViewContent(container: container, appState: appState)
+        TodayViewContent(container: container)
     }
 }
 
 private struct TodayViewContent: View {
     let container: AppContainer
-    let appState: AppState
     @StateObject private var viewModel: TodayViewModel
     
-    init(container: AppContainer, appState: AppState) {
+    init(container: AppContainer) {
         self.container = container
-        self.appState = appState
         _viewModel = StateObject(wrappedValue: container.makeTodayViewModel())
     }
     
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                if appState.childProfile != nil {
+                if container.childProfileService.childProfile != nil {
                     VStack(alignment: .leading, spacing: 16) {
                         // Age display
                         Text(String(format: NSLocalizedString("today.age", comment: ""), viewModel.ageText))

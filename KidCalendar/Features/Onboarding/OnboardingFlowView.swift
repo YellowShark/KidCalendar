@@ -8,16 +8,14 @@ import SwiftUI
 
 struct OnboardingFlowView: View {
     @EnvironmentObject var container: AppContainer
-    @EnvironmentObject var appState: AppState
     
     var body: some View {
-        OnboardingFlowViewContent(container: container, appState: appState)
+        OnboardingFlowViewContent(container: container)
     }
 }
 
 private struct OnboardingFlowViewContent: View {
     let container: AppContainer
-    let appState: AppState
     @State private var currentStep: OnboardingStep = .welcome
     @StateObject private var viewModel: OnboardingViewModel
     
@@ -26,9 +24,8 @@ private struct OnboardingFlowViewContent: View {
         case childInfo
     }
     
-    init(container: AppContainer, appState: AppState) {
+    init(container: AppContainer) {
         self.container = container
-        self.appState = appState
         _viewModel = StateObject(wrappedValue: container.makeOnboardingViewModel())
     }
     

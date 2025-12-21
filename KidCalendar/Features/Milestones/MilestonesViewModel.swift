@@ -10,28 +10,26 @@ import Combine
 class MilestonesViewModel: ObservableObject {
     @Published var milestones: [Milestone] = []
     @Published var selectedMilestone: Milestone?
+    @Published var milestoneEntries: [String: MilestoneEntry] = [:]
     
     private let periodId: String?
-    private let appState: AppState
+    private let childProfileService: ChildProfileService
     private let contentStore: ContentStore
     private var cancellables = Set<AnyCancellable>()
     
-    init(periodId: String? = nil, appState: AppState, contentStore: ContentStore) {
+    private let milestonesKey = "milestoneEntries"
+    
+    init(periodId: String? = nil, childProfileService: ChildProfileService, contentStore: ContentStore) {
         self.periodId = periodId
-        self.appState = appState
+        self.childProfileService = childProfileService
         self.contentStore = contentStore
         
-        // Observe changes to childProfile and milestoneEntries
-        appState.$childProfile
+        loadMilestoneEntries()
+        
+        // Observe changes to childProfile
+        childProfileService.$childProfile
             .sink { [weak self] _ in
                 self?.refresh()
-            }
-            .store(in: &cancellables)
-        
-        appState.$milestoneEntries
-            .sink { [weak self] _ in
-                // Milestone entries changed, but milestones list doesn't need to refresh
-                // Only status changes, which is handled via status(for:) method
             }
             .store(in: &cancellables)
         
@@ -42,7 +40,7 @@ class MilestonesViewModel: ObservableObject {
         let targetPeriodId: String
         if let periodId = periodId {
             targetPeriodId = periodId
-        } else if let profile = appState.childProfile {
+        } else if let profile = childProfileService.childProfile {
             let ageInDays = AgeUtils.ageInDays(from: profile.birthDate)
             if let currentPeriod = contentStore.getCurrentPeriod(for: ageInDays) {
                 targetPeriodId = currentPeriod.id
@@ -60,10 +58,32 @@ class MilestonesViewModel: ObservableObject {
     }
     
     func status(for milestoneId: String) -> MilestoneStatus {
-        return appState.status(for: milestoneId)
+        return milestoneEntries[milestoneId]?.status ?? .notStarted
     }
     
     func setStatus(_ status: MilestoneStatus, for milestoneId: String) {
-        appState.setStatus(status, for: milestoneId)
+        if var entry = milestoneEntries[milestoneId] {
+            entry.status = status
+            entry.completedDate = (status == .completed) ? Date() : nil
+            milestoneEntries[milestoneId] = entry
+        } else {
+            var entry = MilestoneEntry(milestoneId: milestoneId, status: status)
+            entry.completedDate = (status == .completed) ? Date() : nil
+            milestoneEntries[milestoneId] = entry
+        }
+        saveMilestoneEntries()
+    }
+    
+    private func loadMilestoneEntries() {
+        if let data = UserDefaults.standard.data(forKey: milestonesKey),
+           let entries = try? JSONDecoder().decode([String: MilestoneEntry].self, from: data) {
+            milestoneEntries = entries
+        }
+    }
+    
+    private func saveMilestoneEntries() {
+        if let data = try? JSONEncoder().encode(milestoneEntries) {
+            UserDefaults.standard.set(data, forKey: milestonesKey)
+        }
     }
 }

@@ -8,7 +8,6 @@ import SwiftUI
 
 struct MilestonesView: View {
     @EnvironmentObject var container: AppContainer
-    @EnvironmentObject var appState: AppState
     let periodId: String?
     
     init(periodId: String? = nil) {
@@ -16,20 +15,18 @@ struct MilestonesView: View {
     }
     
     var body: some View {
-        MilestonesViewContent(periodId: periodId, container: container, appState: appState)
+        MilestonesViewContent(periodId: periodId, container: container)
     }
 }
 
 private struct MilestonesViewContent: View {
     let periodId: String?
     let container: AppContainer
-    let appState: AppState
     @StateObject private var viewModel: MilestonesViewModel
     
-    init(periodId: String?, container: AppContainer, appState: AppState) {
+    init(periodId: String?, container: AppContainer) {
         self.periodId = periodId
         self.container = container
-        self.appState = appState
         _viewModel = StateObject(wrappedValue: container.makeMilestonesViewModel(periodId: periodId))
     }
     

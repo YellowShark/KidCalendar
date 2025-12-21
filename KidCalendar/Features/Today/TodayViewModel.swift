@@ -13,16 +13,16 @@ class TodayViewModel: ObservableObject {
     @Published var periodSummary: String?
     @Published var currentPeriod: DevelopmentPeriod?
     
-    private let appState: AppState
+    private let childProfileService: ChildProfileService
     private let contentStore: ContentStore
     private var cancellables = Set<AnyCancellable>()
     
-    init(appState: AppState, contentStore: ContentStore) {
-        self.appState = appState
+    init(childProfileService: ChildProfileService, contentStore: ContentStore) {
+        self.childProfileService = childProfileService
         self.contentStore = contentStore
         
         // Observe changes to childProfile
-        appState.$childProfile
+        childProfileService.$childProfile
             .sink { [weak self] _ in
                 self?.refresh()
             }
@@ -32,7 +32,7 @@ class TodayViewModel: ObservableObject {
     }
     
     func refresh() {
-        guard let profile = appState.childProfile else {
+        guard let profile = childProfileService.childProfile else {
             ageText = ""
             periodTitle = nil
             periodSummary = nil

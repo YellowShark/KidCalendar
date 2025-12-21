@@ -7,11 +7,11 @@
 import SwiftUI
 
 struct RootView: View {
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var container: AppContainer
     
     var body: some View {
         Group {
-            if appState.childProfile != nil {
+            if container.childProfileService.childProfile != nil {
                 MainTabView()
             } else {
                 OnboardingFlowView()

@@ -14,7 +14,6 @@ struct AgeUtils {
     }
     
     static func ageString(from birthDate: Date, to date: Date = Date()) -> String {
-        let calendar = Calendar.current
         let totalDays = ageInDays(from: birthDate, to: date)
         
         if totalDays == 0 {

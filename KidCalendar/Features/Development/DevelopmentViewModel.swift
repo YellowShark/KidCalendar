@@ -15,16 +15,16 @@ class DevelopmentViewModel: ObservableObject {
         periods.isEmpty
     }
     
-    private let appState: AppState
+    private let childProfileService: ChildProfileService
     private let contentStore: ContentStore
     private var cancellables = Set<AnyCancellable>()
     
-    init(appState: AppState, contentStore: ContentStore) {
-        self.appState = appState
+    init(childProfileService: ChildProfileService, contentStore: ContentStore) {
+        self.childProfileService = childProfileService
         self.contentStore = contentStore
         
         // Observe changes to childProfile
-        appState.$childProfile
+        childProfileService.$childProfile
             .sink { [weak self] _ in
                 self?.refresh()
             }
@@ -36,7 +36,7 @@ class DevelopmentViewModel: ObservableObject {
     func refresh() {
         periods = contentStore.getPeriods().sorted { $0.startDay < $1.startDay }
         
-        if let profile = appState.childProfile {
+        if let profile = childProfileService.childProfile {
             let ageInDays = AgeUtils.ageInDays(from: profile.birthDate)
             currentPeriodId = contentStore.getCurrentPeriod(for: ageInDays)?.id
         } else {

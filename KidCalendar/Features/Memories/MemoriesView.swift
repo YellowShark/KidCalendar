@@ -8,23 +8,20 @@ import SwiftUI
 
 struct MemoriesView: View {
     @EnvironmentObject var container: AppContainer
-    @EnvironmentObject var appState: AppState
     @State private var showAddMemory = false
     
     var body: some View {
-        MemoriesViewContent(container: container, appState: appState, showAddMemory: $showAddMemory)
+        MemoriesViewContent(container: container, showAddMemory: $showAddMemory)
     }
 }
 
 private struct MemoriesViewContent: View {
     let container: AppContainer
-    let appState: AppState
     @Binding var showAddMemory: Bool
     @StateObject private var viewModel: MemoriesViewModel
     
-    init(container: AppContainer, appState: AppState, showAddMemory: Binding<Bool>) {
+    init(container: AppContainer, showAddMemory: Binding<Bool>) {
         self.container = container
-        self.appState = appState
         self._showAddMemory = showAddMemory
         _viewModel = StateObject(wrappedValue: container.makeMemoriesViewModel())
     }

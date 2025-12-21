@@ -10,34 +10,34 @@ import Combine
 
 final class AppContainer: ObservableObject {
     let contentStore: ContentStore
-    let appState: AppState
+    let childProfileService: ChildProfileService
     
     init() {
         // Use shared instance for ContentStore (it's a singleton)
         self.contentStore = ContentStore.shared
-        // Create single instance of AppState
-        self.appState = AppState()
+        // Create single instance of ChildProfileService
+        self.childProfileService = ChildProfileService()
     }
     
     // MARK: - ViewModel Factory Methods
     
     func makeTodayViewModel() -> TodayViewModel {
-        TodayViewModel(appState: appState, contentStore: contentStore)
+        TodayViewModel(childProfileService: childProfileService, contentStore: contentStore)
     }
     
     func makeDevelopmentViewModel() -> DevelopmentViewModel {
-        DevelopmentViewModel(appState: appState, contentStore: contentStore)
+        DevelopmentViewModel(childProfileService: childProfileService, contentStore: contentStore)
     }
     
     func makeMilestonesViewModel(periodId: String? = nil) -> MilestonesViewModel {
-        MilestonesViewModel(periodId: periodId, appState: appState, contentStore: contentStore)
+        MilestonesViewModel(periodId: periodId, childProfileService: childProfileService, contentStore: contentStore)
     }
     
     func makeMemoriesViewModel() -> MemoriesViewModel {
-        MemoriesViewModel(appState: appState)
+        MemoriesViewModel()
     }
     
     func makeOnboardingViewModel() -> OnboardingViewModel {
-        OnboardingViewModel(appState: appState)
+        OnboardingViewModel(childProfileService: childProfileService)
     }
 }
